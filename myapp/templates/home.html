@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Welcome</h2>
+
+<p>
+This Student Management System is a web-based application . 
+It helps in managing student records such as name, age, college, email, and course 
+in an organized and secure way. Through this system, users can easily add new students, 
+view existing records, update information, and remove outdated data. 
+The main goal of this system is to reduce manual work, improve data accuracy, 
+and provide a simple and efficient platform for student information management.
+</p>
+
+
+<h3>Quick Actions</h3>
+
+<ul>
+
+    <li>
+        <a href="{% url 'student_create' %}">
+            Add Students
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'student_list' %}">
+            View Students
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'student_list' %}">
+             Edit Students
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'student_list' %}">
+             Delete Students
+        </a>
+    </li>
+
+</ul>
+
+<p>
+
+</p>
+
+{% endblock %}

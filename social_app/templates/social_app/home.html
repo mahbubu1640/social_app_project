@@ -1,0 +1,95 @@
+{% extends 'social_app/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<h4 class="mb-4">Latest Posts</h4>
+
+{% for post in posts %}
+
+<div class="card mb-4 shadow-sm">
+
+    <!-- Header -->
+    <div class="card-header d-flex justify-content-between">
+
+        <b>{{ post.user.username }}</b>
+        <small class="text-muted">
+            {{ post.created_at|date:"M d, Y" }}
+        </small>
+
+    </div>
+
+    <!-- Image -->
+    {% if post.image %}
+        <img src="{{ post.image.url }}"
+             class="card-img-top post-img">
+    {% endif %}
+
+    <!-- Body -->
+    <div class="card-body">
+
+        <p class="mb-2">
+            {{ post.caption }}
+        </p>
+
+        <a href="{% url 'social_app:like' post.id %}"
+           class="btn btn-sm btn-outline-primary">
+
+            ❤️ Like ({{ post.like_set.count }})
+
+        </a>
+
+    </div>
+
+    <!-- Comments -->
+    <div class="card-footer bg-light">
+
+        {% for c in post.comment_set.all %}
+
+            <p class="mb-1 small">
+                <b>{{ c.user.username }}</b> :
+                {{ c.text }}
+            </p>
+
+        {% empty %}
+            <small class="text-muted">No comments</small>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+
+        <form method="post"
+              action="{% url 'social_app:comment' post.id %}"
+              class="mt-2">
+
+            {% csrf_token %}
+
+            <div class="input-group input-group-sm">
+
+                <input type="text"
+                       name="text"
+                       class="form-control"
+                       placeholder="Write comment..."
+                       required>
+
+                <button class="btn btn-primary">
+                    Send
+                </button>
+
+            </div>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>No posts yet.</p>
+
+{% endfor %}
+
+{% endblock %}
